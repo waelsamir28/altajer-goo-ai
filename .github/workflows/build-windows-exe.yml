@@ -58,6 +58,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+          DEBUG: electron-builder
           ELECTRON_BUILDER_CACHE: ${{ env.LOCALAPPDATA }}\electron-builder\Cache
 
       # يظهر سبب الفشل مباشرة في صفحة الـ Actions (لو حدث خطأ في البناء)
@@ -66,9 +67,24 @@ jobs:
         shell: bash
         run: |
           if [ -f build-installer.log ]; then
-            tail -n 40 build-installer.log | while IFS= read -r line; do
+            echo "::error::build log lines: $(wc -l < build-installer.log)"
+            tail -n 12 build-installer.log | while IFS= read -r line; do
               echo "::error::$line"
             done
+          fi
+
+      # تشخيص: نحفظ سجل البناء كاملاً على الفرع حتى يمكن قراءته
+      - name: Save build log (diagnostics)
+        if: failure()
+        shell: bash
+        run: |
+          if [ -f build-installer.log ]; then
+            tail -n 500 build-installer.log > ci-build-log.txt
+            git config user.name "ci-bot"
+            git config user.email "ci-bot@users.noreply.github.com"
+            git add ci-build-log.txt
+            git commit -m "ci: windows build log [skip ci]" || exit 0
+            git push || exit 0
           fi
 
       - name: List build output
