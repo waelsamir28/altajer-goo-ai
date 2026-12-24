@@ -51,14 +51,30 @@ jobs:
         run: npm run build
 
       - name: Build Windows installer
-        run: npx electron-builder --win nsis --x64 --publish never
+        shell: bash
+        run: |
+          set -o pipefail
+          npx electron-builder --win nsis --x64 --publish never 2>&1 | tee build-installer.log
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
           ELECTRON_BUILDER_CACHE: ${{ env.LOCALAPPDATA }}\electron-builder\Cache
 
-      - name: List build output
+      # يظهر سبب الفشل مباشرة في صفحة الـ Actions (لو حدث خطأ في البناء)
+      - name: Show build errors
+        if: failure()
         shell: bash
-        run: ls -lh release
+        run: |
+          if [ -f build-installer.log ]; then
+            tail -n 40 build-installer.log | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+          fi
+
+      - name: List build output
+        if: always()
+        shell: bash
+        run: ls -lh release || true
 
       - name: Upload installer artifact
         uses: actions/upload-artifact@v4

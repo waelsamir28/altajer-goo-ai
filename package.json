@@ -3,7 +3,10 @@
   "productName": "AlTajerPro",
   "version": "1.0.0",
   "description": "التاجر برو - نظام إدارة المتاجر والمبيعات والمشتريات ونقطة البيع ونظام التقسيط",
-  "author": "م/ وائل الجمال",
+  "author": {
+    "name": "م/ وائل الجمال",
+    "email": "support@altajerpro.app"
+  },
   "license": "UNLICENSED",
   "private": true,
   "type": "module",
