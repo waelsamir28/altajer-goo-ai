@@ -19,13 +19,13 @@ jobs:
           node-version: '20'
 
       - name: Install project dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Build Vite React App
         run: npm run build
 
       - name: Install Electron & Builder
-        run: npm install --save-dev electron electron-builder
+        run: npm install --save-dev electron electron-builder --legacy-peer-deps
 
       - name: Package as Portable Windows EXE
         run: >
