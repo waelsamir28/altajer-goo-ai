@@ -71,6 +71,15 @@ export default function App() {
   const [toast, setToast] = useState<{ msg: string; tone: 'info' | 'success' | 'warn' } | null>(null);
   const [now, setNow] = useState<Date>(() => new Date());
 
+  // دالة ثابتة لإغلاق شاشة الترحيب (مرجعها لا يتغيّر بين مرات الرسم)
+  const finishSplash = useCallback(() => setShowSplash(false), []);
+
+  // ضمانة نهائية: لو شاشة الترحيب تأخرت لأي سبب، البرنامج يفتح تلقائياً بعد 2.5 ثانية
+  useEffect(() => {
+    const guard = setTimeout(finishSplash, 2500);
+    return () => clearTimeout(guard);
+  }, [finishSplash]);
+
   // Apply live theme, dark mode, Arabic font, size, weight & button styles instantly
   useEffect(() => {
     applySettingsToDocument(db.settings);
@@ -342,12 +351,12 @@ export default function App() {
         }`}
         style={{ backgroundColor: 'var(--erp-bg)', color: 'var(--erp-text)' }}
       >
-        {/* شاشة البداية السريعة (1.4 ثانية) */}
+        {/* شاشة البداية السريعة (تغلق تلقائياً بعد ~1.2 ثانية أو بالضغط عليها) */}
         {showSplash && (
           <SplashScreen
             storeName={db.settings.storeName}
             logoDataUrl={db.settings.logoDataUrl}
-            onFinish={() => setShowSplash(false)}
+            onFinish={finishSplash}
           />
         )}
 

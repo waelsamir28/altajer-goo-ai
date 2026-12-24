@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Store } from 'lucide-react';
 
 interface SplashScreenProps {
@@ -11,30 +11,48 @@ export function SplashScreen({ storeName, logoDataUrl, onFinish }: SplashScreenP
   const [progress, setProgress] = useState(0);
   const [fading, setFading] = useState(false);
 
+  // نحتفظ بالدالة في ref حتى لا يُعاد تشغيل المؤقّت عند كل إعادة رسم للبرنامج
+  const onFinishRef = useRef(onFinish);
   useEffect(() => {
+    onFinishRef.current = onFinish;
+  }, [onFinish]);
+
+  useEffect(() => {
+    // المؤقّت يشتغل مرة واحدة فقط عند فتح البرنامج
     const start = Date.now();
-    // شاشة بداية سريعة: 1.4 ثانية فقط حتى يبدأ العمل فوراً
-    const duration = 1400;
+    const duration = 1200; // شاشة بداية سريعة
+    let finished = false;
+
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      setFading(true);
+      setTimeout(() => onFinishRef.current(), 250);
+    };
 
     const timer = setInterval(() => {
-      const elapsed = Date.now() - start;
-      const pct = Math.min(100, (elapsed / duration) * 100);
+      const pct = Math.min(100, ((Date.now() - start) / duration) * 100);
       setProgress(pct);
-      if (elapsed >= duration) {
+      if (pct >= 100) {
         clearInterval(timer);
-        setFading(true);
-        setTimeout(() => {
-          onFinish();
-        }, 300);
+        finish();
       }
     }, 30);
 
-    return () => clearInterval(timer);
-  }, [onFinish]);
+    // ضمانة نهائية: الشاشة تُغلق مهما حدث
+    const safety = setTimeout(finish, 2000);
+
+    return () => {
+      clearInterval(timer);
+      clearTimeout(safety);
+    };
+  }, []);
 
   return (
     <div
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-gradient-to-br from-[#0D3342] via-[#135068] to-[#1A6B8A] text-white transition-opacity duration-500 ${
+      onClick={onFinish}
+      title="اضغط للدخول إلى البرنامج"
+      className={`fixed inset-0 z-[100] flex cursor-pointer flex-col items-center justify-center bg-gradient-to-br from-[#0D3342] via-[#135068] to-[#1A6B8A] text-white transition-opacity duration-500 ${
         fading ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
     >
