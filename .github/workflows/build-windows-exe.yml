@@ -35,8 +35,8 @@ jobs:
         uses: actions/cache@v4
         with:
           path: |
-            ${{ env.LOCALAPPDATA }}\electron\Cache
-            ${{ env.LOCALAPPDATA }}\electron-builder\Cache
+            ~/AppData/Local/electron/Cache
+            ~/AppData/Local/electron-builder/Cache
           key: electron-cache-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
           restore-keys: |
             electron-cache-${{ runner.os }}-
@@ -58,8 +58,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-          DEBUG: electron-builder
-          ELECTRON_BUILDER_CACHE: ${{ env.LOCALAPPDATA }}\electron-builder\Cache
 
       # يظهر سبب الفشل مباشرة في صفحة الـ Actions (لو حدث خطأ في البناء)
       - name: Show build errors
