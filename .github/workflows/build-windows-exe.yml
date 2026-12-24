@@ -1,0 +1,41 @@
+name: Build AL-TAJER PRO Windows EXE
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8.0.x
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore AlTajerPro/AlTajerPro.csproj
+
+      - name: Publish self-contained single-file ReadyToRun EXE
+        run: >
+          dotnet publish AlTajerPro/AlTajerPro.csproj
+          -c Release
+          -r win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:PublishReadyToRun=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true
+          -o publish/win-x64
+
+      - name: Upload Windows EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AlTajerPro-Windows-x64
+          path: publish/win-x64/AlTajerPro.exe
+          if-no-files-found: error

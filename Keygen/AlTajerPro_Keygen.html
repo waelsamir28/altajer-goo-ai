@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AL-TAJER PRO Keygen | مولد مفاتيح التاجر برو</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0b1220;
+      color: #e2e8f0;
+      font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    }
+    .header {
+      background: #1a6b8a;
+      padding: 18px 20px;
+    }
+    .header h1 { margin: 0; font-size: 18px; color: #fff; }
+    .header p { margin: 4px 0 0; font-size: 12px; color: #bae6fd; }
+    .body { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    label { display: block; font-size: 12.5px; color: #cbd5e1; margin-bottom: 6px; font-weight: 600; }
+    input, select {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      background: #1e293b;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      color: #38bdf8;
+      font-size: 15px;
+      font-weight: 700;
+      outline: none;
+    }
+    input { text-align: center; direction: ltr; font-family: monospace; letter-spacing: 1px; }
+    select { color: #f1f5f9; font-size: 14px; }
+    button {
+      width: 100%;
+      height: 42px;
+      border: none;
+      border-radius: 6px;
+      background: #1a6b8a;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: #1e7fa3; }
+    .result {
+      display: none;
+      border: 1px solid #16a34a;
+      background: rgba(20, 83, 45, 0.35);
+      border-radius: 6px;
+      padding: 14px;
+      text-align: center;
+    }
+    .key-box {
+      direction: ltr;
+      font-family: monospace;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #4ade80;
+      background: #020617;
+      border: 1px solid #166534;
+      border-radius: 5px;
+      padding: 10px;
+      margin: 8px 0 10px;
+      user-select: all;
+    }
+    .copy-btn { background: #16a34a; height: 36px; font-size: 13px; }
+    .copy-btn:hover { background: #15803d; }
+    .meta { font-size: 11.5px; color: #86efac; }
+    .err { color: #fca5a5; font-size: 12.5px; text-align: center; display: none; }
+    .footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: #64748b;
+      border-top: 1px solid #1e293b;
+      padding: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <h1>AL-TAJER PRO | مولد مفاتيح التفعيل</h1>
+      <p>أداة خاصة بالمطور فقط — متطابقة 100% مع LicensingService.cs</p>
+    </div>
+    <div class="body">
+      <div>
+        <label for="machineCode">كود الجهاز للعميل (Machine Code):</label>
+        <input id="machineCode" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="19" />
+      </div>
+      <div>
+        <label for="duration">مدة الترخيص:</label>
+        <select id="duration">
+          <option value="lifetime">تفعيل دائم (Lifetime License)</option>
+          <option value="yearly">اشتراك سنوي (1 Year Subscription)</option>
+        </select>
+      </div>
+      <button onclick="generateKey()">توليد كود التفعيل الآن</button>
+      <div id="err" class="err"></div>
+      <div id="result" class="result">
+        <div id="meta" class="meta"></div>
+        <div id="keyBox" class="key-box"></div>
+        <button class="copy-btn" onclick="copyKey()">نسخ كود التفعيل</button>
+      </div>
+    </div>
+    <div class="footer">
+      تصميم وتنفيذ: م/ وائل الجمال · الدعم الفني: 01222355769
+    </div>
+  </div>
+
+  <script>
+    const SECRET_SALT = "ALTAJER_PRO_WAEL_2026";
+    const EPOCH_2025_MS = Date.UTC(2025, 0, 1);
+    const MS_PER_DAY = 86400000;
+
+    function normalize(str) {
+      return (str || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+    }
+
+    function formatKey(str) {
+      const clean = normalize(str).slice(0, 16);
+      return clean.match(/.{1,4}/g).join("-");
+    }
+
+    async function hmacSha256Hex(secret, payload) {
+      const enc = new TextEncoder();
+      const cryptoKey = await crypto.subtle.importKey(
+        "raw",
+        enc.encode(secret),
+        { name: "HMAC", hash: "SHA-256" },
+        false,
+        ["sign"]
+      );
+      const signature = await crypto.subtle.sign("HMAC", cryptoKey, enc.encode(payload));
+      return Array.from(new Uint8Array(signature))
+        .map(b => b.toString(16).padStart(2, "0"))
+        .join("")
+        .toUpperCase();
+    }
+
+    async function generateKey() {
+      const errEl = document.getElementById("err");
+      const resEl = document.getElementById("result");
+      errEl.style.display = "none";
+      resEl.style.display = "none";
+
+      const normMc = normalize(document.getElementById("machineCode").value);
+      if (normMc.length !== 16) {
+        errEl.textContent = "يرجى إدخال كود جهاز صحيح مكون من 16 خانة (XXXX-XXXX-XXXX-XXXX).";
+        errEl.style.display = "block";
+        return;
+      }
+
+      const mode = document.getElementById("duration").value;
+      let typeDaysHex = "FFFF";
+      let metaText = "النوع: تفعيل دائم مدى الحياة (Lifetime)";
+
+      if (mode === "yearly") {
+        const now = new Date();
+        const exp = new Date(Date.UTC(now.getUTCFullYear() + 1, now.getUTCMonth(), now.getUTCDate()));
+        const days = Math.max(1, Math.min(0xFFFE, Math.floor((exp.getTime() - EPOCH_2025_MS) / MS_PER_DAY)));
+        typeDaysHex = days.toString(16).toUpperCase().padStart(4, "0");
+        const expStr = new Date(EPOCH_2025_MS + days * MS_PER_DAY).toISOString().slice(0, 10);
+        metaText = "النوع: اشتراك سنوي — صالح حتى: " + expStr;
+      }
+
+      const payload = normMc + "|" + typeDaysHex;
+      const sig = (await hmacSha256Hex(SECRET_SALT, payload)).slice(0, 12);
+      const finalKey = formatKey(typeDaysHex + sig);
+
+      document.getElementById("meta").textContent = metaText;
+      document.getElementById("keyBox").textContent = finalKey;
+      resEl.style.display = "block";
+    }
+
+    async function copyKey() {
+      const txt = document.getElementById("keyBox").textContent;
+      await navigator.clipboard.writeText(txt);
+      const btn = document.querySelector(".copy-btn");
+      btn.textContent = "تم النسخ بنجاح!";
+      setTimeout(() => { btn.textContent = "نسخ كود التفعيل"; }, 1800);
+    }
+  </script>
+</body>
+</html>

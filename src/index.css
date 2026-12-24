@@ -1,0 +1,395 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Cairo", "Segoe UI", Tahoma, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-petrol: #1A6B8A;
+  --color-petrol-dark: #135068;
+  --color-workspace: #F4F6F8;
+  --color-row-active: #B2EBF2;
+  --color-slate-badge: #3B5978;
+  --color-grid-border: #CBD5E1;
+}
+
+:root {
+  --erp-accent: #1A6B8A;
+  --erp-accent-dark: #135068;
+  --erp-accent-soft: #E0F2FE;
+  --erp-header-bg: #135068;
+  --erp-bg: #F4F6F8;
+  --erp-surface: #FFFFFF;
+  --erp-surface-alt: #F8FAFC;
+  --erp-sidebar: #E9EEF2;
+  --erp-toolbar: #F8FAFC;
+  --erp-tabs: #E2E8F0;
+  --erp-text: #1E293B;
+  --erp-text-muted: #64748B;
+  --erp-border: #CBD5E1;
+  --erp-border-strong: #94A3B8;
+  --erp-th-bg: #1A6B8A;
+  --erp-th-text: #FFFFFF;
+  --erp-row-active: #B2EBF2;
+  --erp-row-active-text: #0F172A;
+  --erp-font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+  --erp-font-size: 13px;
+  --erp-font-weight: 500;
+  --erp-btn-radius: 5px;
+  --erp-btn-bw: 1px;
+  --erp-btn-bc: rgba(15, 23, 42, 0.2);
+  --erp-btn-fw: 700;
+  --erp-btn-shadow: none;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    direction: rtl;
+    font-family: var(--erp-font-family);
+    font-size: var(--erp-font-size);
+    font-weight: var(--erp-font-weight);
+    background-color: var(--erp-bg);
+    color: var(--erp-text);
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: var(--erp-font-family);
+  }
+
+  h1, h2, h3, h4 {
+    text-align: center;
+  }
+
+  input,
+  select,
+  textarea {
+    text-align: center;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Theme utility classes bound to live CSS variables */
+.erp-surface {
+  background-color: var(--erp-surface);
+  color: var(--erp-text);
+  border-color: var(--erp-border);
+}
+
+.erp-surface-alt {
+  background-color: var(--erp-surface-alt);
+  color: var(--erp-text);
+  border-color: var(--erp-border);
+}
+
+.erp-header-bar {
+  background: var(--erp-header-bg);
+  color: #FFFFFF;
+}
+
+.erp-section-header {
+  background: var(--erp-accent);
+  color: #FFFFFF;
+  text-align: center;
+}
+
+.erp-sidebar-bg {
+  background-color: var(--erp-sidebar);
+  border-color: var(--erp-border);
+  color: var(--erp-text);
+}
+
+.erp-toolbar-bg {
+  background-color: var(--erp-toolbar);
+  border-color: var(--erp-border);
+  color: var(--erp-text);
+}
+
+.erp-tabs-bg {
+  background-color: var(--erp-tabs);
+  border-color: var(--erp-border);
+}
+
+/* Crisp ERP scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--erp-surface-alt);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--erp-border-strong);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--erp-accent);
+}
+
+/* Centered & spaced ERP controls */
+.erp-input {
+  height: 32px;
+  border: 1px solid var(--erp-border-strong);
+  background-color: var(--erp-surface);
+  padding: 0 10px;
+  font-size: calc(var(--erp-font-size) - 0.5px);
+  font-weight: var(--erp-font-weight);
+  color: var(--erp-text);
+  border-radius: 4px;
+  outline: none;
+  text-align: center;
+  vertical-align: middle;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.erp-input:focus {
+  border-color: var(--erp-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--erp-accent) 25%, transparent);
+}
+
+.erp-input:read-only {
+  background-color: var(--erp-tabs);
+  color: var(--erp-text);
+}
+
+.erp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 12px;
+  font-size: calc(var(--erp-font-size) - 0.5px);
+  font-weight: 600;
+  color: var(--erp-text);
+  background-color: var(--erp-surface);
+  border: 1px solid var(--erp-border-strong);
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-align: center;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms cubic-bezier(0.16, 1, 0.3, 1), opacity 150ms ease;
+}
+
+.erp-btn:hover {
+  background-color: var(--erp-accent-soft);
+  border-color: var(--erp-accent);
+  color: var(--erp-row-active-text);
+}
+
+.erp-btn:active {
+  background-color: var(--erp-row-active);
+  color: var(--erp-row-active-text);
+}
+
+.erp-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.erp-btn-primary {
+  background-color: var(--erp-accent);
+  border-color: var(--erp-accent-dark);
+  color: #FFFFFF;
+}
+
+.erp-btn-primary:hover {
+  background-color: var(--erp-accent-dark);
+  border-color: var(--erp-accent-dark);
+  color: #FFFFFF;
+}
+
+/* Custom Action Button (driven by Settings Tab 2) */
+.erp-custom-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 5px 14px;
+  border-radius: var(--erp-btn-radius);
+  border-width: var(--erp-btn-bw);
+  border-style: solid;
+  border-color: var(--erp-btn-bc);
+  font-weight: var(--erp-btn-fw);
+  box-shadow: var(--erp-btn-shadow);
+  background-color: var(--btn-bg, var(--erp-accent));
+  color: var(--btn-text, #FFFFFF);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), filter 180ms ease, background-color 160ms ease, opacity 160ms ease;
+}
+
+.erp-custom-btn:hover:not(:disabled) {
+  background-color: var(--btn-hover-bg, var(--erp-accent-dark));
+}
+
+.erp-custom-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 8 Button Hover Animations (compositor-only) */
+.erp-anim-lift:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+.erp-anim-scale:hover:not(:disabled) {
+  transform: scale(1.045);
+}
+@keyframes erpBounce {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-4px); }
+  70% { transform: translateY(1px); }
+}
+.erp-anim-bounce:hover:not(:disabled) {
+  animation: erpBounce 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.erp-anim-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.38) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.erp-anim-shine:hover:not(:disabled)::after {
+  transform: translateX(120%);
+}
+.erp-anim-glow:hover:not(:disabled) {
+  filter: brightness(1.12) drop-shadow(0 0 8px var(--btn-bg, var(--erp-accent)));
+}
+@keyframes erpPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+.erp-anim-pulse:hover:not(:disabled) {
+  animation: erpPulse 700ms ease-in-out infinite;
+}
+.erp-anim-press:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.erp-anim-press:active:not(:disabled) {
+  transform: translateY(2px) scale(0.97);
+}
+
+/* 5 Floating Menu Animations */
+@keyframes menuWin11 {
+  from { opacity: 0; transform: translateX(18px) scale(0.97); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+.erp-menu-win11 {
+  animation: menuWin11 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes menuSlide {
+  from { opacity: 0; transform: translateX(100%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.erp-menu-slide {
+  animation: menuSlide 220ms ease-out forwards;
+}
+@keyframes menuSpring {
+  0% { opacity: 0; transform: translateX(40px) scale(0.94); }
+  70% { opacity: 1; transform: translateX(-4px) scale(1.01); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+.erp-menu-spring {
+  animation: menuSpring 300ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+@keyframes menuFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.erp-menu-fade {
+  animation: menuFade 200ms ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .erp-anim-lift:hover,
+  .erp-anim-scale:hover,
+  .erp-anim-bounce:hover,
+  .erp-anim-pulse:hover,
+  .erp-anim-press:hover,
+  .erp-menu-win11,
+  .erp-menu-slide,
+  .erp-menu-spring,
+  .erp-menu-fade {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Fully centered structured ERP DataGrid */
+.erp-grid {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--erp-surface);
+  color: var(--erp-text);
+  font-size: calc(var(--erp-font-size) - 0.5px);
+}
+
+.erp-grid thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: var(--erp-th-bg);
+  color: var(--erp-th-text);
+  font-weight: 700;
+  font-size: calc(var(--erp-font-size) - 0.5px);
+  padding: 8px 10px;
+  border: 1px solid var(--erp-accent-dark);
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.erp-grid tbody td {
+  border: 1px solid var(--erp-border);
+  padding: 5px 8px;
+  height: 36px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.erp-grid tbody tr:nth-child(even) {
+  background-color: var(--erp-surface-alt);
+}
+
+.erp-grid tbody tr.erp-row-selected {
+  background-color: var(--erp-row-active) !important;
+  color: var(--erp-row-active-text) !important;
+}
+
+.erp-grid tbody tr.erp-row-late {
+  background-color: #FEE2E2 !important;
+  color: #7F1D1D !important;
+}
+
+.erp-grid tbody tr.erp-row-paid {
+  background-color: #DCFCE7 !important;
+  color: #14532D !important;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+}

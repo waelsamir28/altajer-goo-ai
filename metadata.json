@@ -1,0 +1,6 @@
+{
+  "name": "التاجر برو - AL-TAJER PRO",
+  "description": "نظام إدارة المتاجر التجارية والمبيعات والمشتريات ونظام البيع بالتقسيط ونقطة البيع السريعة مع مولد الباركود ونظام التفعيل.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
