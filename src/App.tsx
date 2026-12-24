@@ -342,7 +342,7 @@ export default function App() {
         }`}
         style={{ backgroundColor: 'var(--erp-bg)', color: 'var(--erp-text)' }}
       >
-        {/* 5-Second Animated Startup Splash Screen */}
+        {/* شاشة البداية السريعة (1.4 ثانية) */}
         {showSplash && (
           <SplashScreen
             storeName={db.settings.storeName}
