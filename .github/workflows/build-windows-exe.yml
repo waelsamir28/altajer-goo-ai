@@ -13,29 +13,35 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup .NET 8.0.x
-        uses: actions/setup-dotnet@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          dotnet-version: '8.0.x'
+          node-version: '20'
 
-      - name: Restore dependencies
-        run: dotnet restore AlTajerPro/AlTajerPro.csproj
+      - name: Install project dependencies
+        run: npm install
 
-      - name: Publish self-contained single-file ReadyToRun EXE
+      - name: Build Vite React App
+        run: npm run build
+
+      - name: Install Electron & Builder
+        run: npm install --save-dev electron electron-builder
+
+      - name: Package as Portable Windows EXE
         run: >
-          dotnet publish AlTajerPro/AlTajerPro.csproj
-          -c Release
-          -r win-x64
-          --self-contained true
-          -p:PublishSingleFile=true
-          -p:PublishReadyToRun=true
-          -p:IncludeNativeLibrariesForSelfExtract=true
-          -p:EnableCompressionInSingleFile=true
-          -o publish/win-x64
+          npx electron-builder
+          --win portable
+          --x64
+          -c.appId="com.altajerpro.app"
+          -c.productName="AlTajerPro"
+          -c.directories.output="release"
+          -c.extraMetadata.main="electron-main.cjs"
+          -c.files="dist/**/*"
+          -c.files="electron-main.cjs"
 
       - name: Upload Windows EXE artifact
         uses: actions/upload-artifact@v4
         with:
           name: AlTajerPro-Windows-x64
-          path: publish/win-x64/AlTajerPro.exe
+          path: release/*.exe
           if-no-files-found: error
