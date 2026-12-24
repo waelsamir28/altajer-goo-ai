@@ -13,7 +13,8 @@ export function SplashScreen({ storeName, logoDataUrl, onFinish }: SplashScreenP
 
   useEffect(() => {
     const start = Date.now();
-    const duration = 5000; // Exactly 5 seconds
+    // شاشة بداية سريعة: 1.4 ثانية فقط حتى يبدأ العمل فوراً
+    const duration = 1400;
 
     const timer = setInterval(() => {
       const elapsed = Date.now() - start;
@@ -24,9 +25,9 @@ export function SplashScreen({ storeName, logoDataUrl, onFinish }: SplashScreenP
         setFading(true);
         setTimeout(() => {
           onFinish();
-        }, 420);
+        }, 300);
       }
-    }, 40);
+    }, 30);
 
     return () => clearInterval(timer);
   }, [onFinish]);

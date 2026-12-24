@@ -1,0 +1,56 @@
+{
+  "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
+  "appId": "com.altajerpro.app",
+  "productName": "AlTajerPro",
+  "copyright": "Copyright © 2026 AL-TAJER PRO",
+  "directories": {
+    "output": "release",
+    "buildResources": "build"
+  },
+  "files": [
+    "dist/**/*",
+    "electron-main.cjs",
+    "build/icon.ico",
+    "package.json",
+    "!**/*.map"
+  ],
+  "asar": true,
+  "compression": "normal",
+  "removePackageScripts": true,
+  "electronLanguages": [
+    "ar",
+    "en-US"
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "icon": "build/icon.ico",
+    "executableName": "AlTajerPro",
+    "artifactName": "AlTajerPro-Setup-${version}-x64.${ext}",
+    "requestedExecutionLevel": "asInvoker"
+  },
+  "nsis": {
+    "oneClick": true,
+    "perMachine": false,
+    "allowElevation": false,
+    "allowToChangeInstallationDirectory": false,
+    "createDesktopShortcut": "always",
+    "createStartMenuShortcut": true,
+    "runAfterFinish": true,
+    "deleteAppDataOnUninstall": false,
+    "differentialPackage": false,
+    "shortcutName": "التاجر برو - AL-TAJER PRO",
+    "uninstallDisplayName": "التاجر برو - AL-TAJER PRO",
+    "installerIcon": "build/icon.ico",
+    "uninstallerIcon": "build/icon.ico",
+    "installerHeaderIcon": "build/icon.ico"
+  },
+  "npmRebuild": false,
+  "nodeGypRebuild": false
+}

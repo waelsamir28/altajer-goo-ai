@@ -1,20 +1,67 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# التاجر برو - AL-TAJER PRO
 
-# Run and deploy your AI Studio app
+نظام إدارة المتاجر التجارية والمبيعات والمشتريات ونظام البيع بالتقسيط ونقطة البيع السريعة
+مع مولد الباركود ونظام التفعيل — نسخة سطح المكتب لنظام **ويندوز**.
 
-This contains everything you need to run your app locally.
+## تحميل وتثبيت النسخة الجاهزة (Windows x64)
 
-View your app in AI Studio: https://ai.studio/apps/71f5424b-3974-4b19-ad15-3a17917b04c7
+1. حمّل ملف التثبيت من صفحة الإصدارات:
+   `https://github.com/waelsamir28/altajer-goo-ai/releases/latest`
+   (اسم الملف: `AlTajerPro-Setup-1.0.0-x64.exe`)
+2. افتح الملف واضغط **Next / تثبيت** — التثبيت يتم للمستخدم الحالي بدون صلاحيات مدير،
+   ويكتمل عادةً في أقل من دقيقة.
+3. بعد انتهاء التثبيت يتم إنشاء اختصار على **سطح المكتب** و**قائمة ابدأ**،
+   ويُفتح البرنامج تلقائياً.
 
-## Run Locally
+> **ملاحظة مهمة حول رسالة ويندوز الذكية (SmartScreen):**
+> إذا ظهرت رسالة «Windows protected your PC» اضغط **More info** ثم **Run anyway**،
+> لأن ملف التثبيت غير موقّع رقمياً بشهادة تجارية (Code Signing Certificate).
 
-**Prerequisites:**  Node.js
+### إلغاء التثبيت
+لوحة التحكم → البرامج والميزات → **التاجر برو - AL-TAJER PRO** → إلغاء التثبيت.
+ملاحظة: بيانات المتجر تُحفظ في `%APPDATA%\AlTajerPro` ولا تُحذف مع إلغاء التثبيت
+حتى لا تفقد بياناتك عند إعادة التثبيت أو الترقية.
 
+## أين تُحفظ بياناتي؟
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- البرنامج يعمل **بدون إنترنت** بالكامل (كل شيء محلي على جهازك).
+- بيانات المتجر محفوظة داخل ملفات البرنامج في:
+  `%APPDATA%\AlTajerPro`
+- من داخل البرنامج: الإعدادات → النسخ الاحتياطي (يتم حفظ نسخة احتياطية تلقائية
+  ويمكن أيضاً تنزيل ملف نسخة احتياطية `.db.json`).
+
+## التشغيل من الكود (للمطورين)
+
+**المتطلبات:** Node.js 20 أو أحدث
+
+```bash
+npm install
+npm run dev        # تشغيل نسخة التطوير في المتصفح
+npm start          # بناء الواجهة + تشغيل نافذة Electron
+npm run dist:win   # بناء ملف تثبيت Windows (EXE) داخل مجلد release
+```
+
+## بناء ملف التثبيت تلقائياً
+
+يوجد Workflow جاهز في `.github/workflows/build-windows-exe.yml`:
+
+- يعمل تلقائياً عند كل دفع إلى فرع `main`، أو يدوياً من تبويب **Actions**
+  (زر *Run workflow*).
+- ينتج ملف `AlTajerPro-Setup-1.0.0-x64.exe` كـ Artifact.
+- عند البناء من فرع `main` ينشر الإصدار تلقائياً في صفحة **Releases**
+  فيصبح رابط التحميل المباشر:
+  `https://github.com/waelsamir28/altajer-goo-ai/releases/latest/download/AlTajerPro-Setup-1.0.0-x64.exe`
+
+## ملاحظات فنية عن السرعة
+
+- تحميل الواجهة يتم من داخل الجهاز عبر بروتوكول داخلي (`app://`) بدلاً من `file://`
+  → فتح أسرع + تخزين بيانات أكثر استقراراً.
+- كاش كود V8 مفعّل، والنافذة لا تظهر إلا بعد جهوزية الرسم الأولى (بدون شاشة بيضاء).
+- شاشة البداية داخل البرنامج أقصر الآن (حوالي 1.5 ثانية بدلاً من 5 ثوانٍ).
+- التثبيت من نوع One-Click (بدون أسئلة)، دون الحاجة لصلاحيات مدير، وبتقصير اللغات
+  غير المستخدمة في ملف التثبيت لتقليل الحجم وزمن التثبيت.
+
+## الترخيص والتفعيل
+
+البرنامج يحتوي على نظام تفعيل بكود الجهاز (Machine Code) ومولّد أكواد في شاشة
+الدعم الفني. الدعم الفني: 01222355769.

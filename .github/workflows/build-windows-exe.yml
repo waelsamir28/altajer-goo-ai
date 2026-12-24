@@ -1,13 +1,25 @@
-name: Build AL-TAJER PRO Windows EXE
+name: Build AL-TAJER PRO Windows Installer
 
 on:
-  push:
-    branches: [ main ]
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - '.gitignore'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: windows-installer-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build-windows:
+    name: Build Windows x64 Installer (NSIS)
     runs-on: windows-latest
+    timeout-minutes: 40
 
     steps:
       - name: Checkout repository
@@ -17,32 +29,78 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: npm
 
-      - name: Install project dependencies
-        run: npm install --legacy-peer-deps
+      - name: Cache Electron / electron-builder binaries
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/AppData/Local/electron/Cache
+            ~/AppData/Local/electron-builder/Cache
+          key: electron-cache-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            electron-cache-${{ runner.os }}-
 
-      - name: Build Vite React App
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Build web app (Vite)
         run: npm run build
 
-      - name: Install Electron & Builder
-        run: npm install --save-dev electron electron-builder --legacy-peer-deps
+      - name: Build Windows installer
+        shell: bash
+        run: |
+          set -o pipefail
+          npx electron-builder --win nsis --x64 --publish never 2>&1 | tee build-installer.log
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
 
-      - name: Create Electron Builder Config
-        run: >
-          node -e "require('fs').writeFileSync('electron-builder.json', JSON.stringify({
-            appId: 'com.altajerpro.app',
-            productName: 'AlTajerPro',
-            directories: { output: 'release' },
-            files: ['dist/**/*', 'electron-main.cjs'],
-            extraMetadata: { main: 'electron-main.cjs' }
-          }, null, 2))"
+      # يظهر سبب الفشل مباشرة في صفحة الـ Actions (لو حدث خطأ في البناء)
+      - name: Show build errors
+        if: failure()
+        shell: bash
+        run: |
+          if [ -f build-installer.log ]; then
+            echo "::error::build log lines: $(wc -l < build-installer.log)"
+            tail -n 12 build-installer.log | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+          fi
 
-      - name: Package as Portable Windows EXE
-        run: npx electron-builder --win portable --x64 --config electron-builder.json --publish never
+      - name: List build output
+        if: always()
+        shell: bash
+        run: ls -lh release || true
 
-      - name: Upload Windows EXE artifact
+      - name: Upload installer artifact
         uses: actions/upload-artifact@v4
         with:
-          name: AlTajerPro-Windows-x64
+          name: AlTajerPro-Windows-Setup
           path: release/*.exe
           if-no-files-found: error
+          retention-days: 90
+
+      - name: Publish GitHub Release (main only)
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          VERSION=$(node -p "require('./package.json').version")
+          TAG="v$VERSION"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists — updating the installer asset."
+          else
+            gh release create "$TAG" \
+              --target main \
+              --title "التاجر برو - AL-TAJER PRO ${VERSION}" \
+              --notes-file RELEASE_NOTES.md \
+              --latest
+          fi
+          gh release upload "$TAG" release/*.exe --clobber
+          echo "Download link: https://github.com/${GITHUB_REPOSITORY}/releases/latest"
