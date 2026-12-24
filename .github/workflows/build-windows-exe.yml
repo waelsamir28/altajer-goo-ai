@@ -27,17 +27,18 @@ jobs:
       - name: Install Electron & Builder
         run: npm install --save-dev electron electron-builder --legacy-peer-deps
 
-      - name: Package as Portable Windows EXE
+      - name: Create Electron Builder Config
         run: >
-          npx electron-builder
-          --win portable
-          --x64
-          -c.appId="com.altajerpro.app"
-          -c.productName="AlTajerPro"
-          -c.directories.output="release"
-          -c.extraMetadata.main="electron-main.cjs"
-          -c.files="dist/**/*"
-          -c.files="electron-main.cjs"
+          node -e "require('fs').writeFileSync('electron-builder.json', JSON.stringify({
+            appId: 'com.altajerpro.app',
+            productName: 'AlTajerPro',
+            directories: { output: 'release' },
+            files: ['dist/**/*', 'electron-main.cjs'],
+            extraMetadata: { main: 'electron-main.cjs' }
+          }, null, 2))"
+
+      - name: Package as Portable Windows EXE
+        run: npx electron-builder --win portable --x64 --config electron-builder.json --publish never
 
       - name: Upload Windows EXE artifact
         uses: actions/upload-artifact@v4
