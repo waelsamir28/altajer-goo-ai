@@ -7,7 +7,7 @@
 
 1. حمّل ملف التثبيت من صفحة الإصدارات:
    `https://github.com/waelsamir28/altajer-goo-ai/releases/latest`
-   (اسم الملف: `AlTajerPro-Setup-1.0.0-x64.exe`)
+   (اسم الملف: `AlTajerPro-Setup-1.0.1-x64.exe`)
 2. افتح الملف واضغط **Next / تثبيت** — التثبيت يتم للمستخدم الحالي بدون صلاحيات مدير،
    ويكتمل عادةً في أقل من دقيقة.
 3. بعد انتهاء التثبيت يتم إنشاء اختصار على **سطح المكتب** و**قائمة ابدأ**،
@@ -47,10 +47,10 @@ npm run dist:win   # بناء ملف تثبيت Windows (EXE) داخل مجلد 
 
 - يعمل تلقائياً عند كل دفع إلى فرع `main`، أو يدوياً من تبويب **Actions**
   (زر *Run workflow*).
-- ينتج ملف `AlTajerPro-Setup-1.0.0-x64.exe` كـ Artifact.
+- ينتج ملف `AlTajerPro-Setup-1.0.1-x64.exe` كـ Artifact.
 - عند البناء من فرع `main` ينشر الإصدار تلقائياً في صفحة **Releases**
   فيصبح رابط التحميل المباشر:
-  `https://github.com/waelsamir28/altajer-goo-ai/releases/latest/download/AlTajerPro-Setup-1.0.0-x64.exe`
+  `https://github.com/waelsamir28/altajer-goo-ai/releases/latest/download/AlTajerPro-Setup-1.0.1-x64.exe`
 
 ## ملاحظات فنية عن السرعة
 
